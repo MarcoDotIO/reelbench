@@ -3,7 +3,7 @@
 *Correctness, query plans, data models and failure behaviour of SQLite,
 PostgreSQL and MongoDB on the same questions*
 
-**Author:** _[your name]_ · Advanced Database System Design (Kent State
+**Author:** Marcus Arnett · Advanced Database System Design (Kent State
 University, Fall 2026) · Code: <https://github.com/MarcoDotIO/reelbench>
 
 ## Abstract

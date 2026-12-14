@@ -46,7 +46,7 @@ blockquote { margin: 6pt 0; padding-left: 9pt; border-left: 2pt solid #9dc8f7; c
 def main():
     text = (HERE / "paper.md").read_text(encoding="utf-8")
     body = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists", "attr_list"])
-    html = (f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>ReelBench</title>"
+    html = (f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>ReelBench: One Movie Dataset, Three Database Engines</title><meta name='author' content='Marcus Arnett'>"
             f"<style>{CSS}</style></head><body>{body}</body></html>")
     HTML(string=html, base_url=str(HERE)).write_pdf(HERE / "paper.pdf")
     print("wrote", HERE / "paper.pdf")
