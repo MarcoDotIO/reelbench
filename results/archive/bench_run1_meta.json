@@ -1,0 +1,32 @@
+{
+  "started": "2026-12-14T19:55:06+00:00",
+  "machine": {
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "processor": "",
+    "cpus": 16
+  },
+  "versions": {
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "postgres": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "mongodb": "8.0.40"
+  },
+  "dataset": {
+    "titles": 990150,
+    "ratings": 481250,
+    "title_genres": 1692787,
+    "source": "data/synthetic",
+    "generator": {
+      "titles": 1000000,
+      "ratings": 486094,
+      "seed": 2026,
+      "sha256": "b8f9bd71747f48d0d0f6a7c18d615c979eab0958d4a1a6e1662188f2f36742d6"
+    }
+  },
+  "settings": {
+    "min_reps": 5,
+    "max_reps": 40,
+    "budget_s": 1.5
+  },
+  "finished": "2026-12-14T20:27:30+00:00"
+}

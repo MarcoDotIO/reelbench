@@ -1,0 +1,25 @@
+# Three-member MongoDB replica set for the failover experiment.
+# No ports are published: everything runs inside the private network
+# "reelfail_rs", and experiment.py drives it with `docker exec`.
+x-member: &member
+  image: mongo:8.0
+  command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+  networks: [rs]
+
+services:
+  m1:
+    <<: *member
+    container_name: rf-m1
+    hostname: m1
+  m2:
+    <<: *member
+    container_name: rf-m2
+    hostname: m2
+  m3:
+    <<: *member
+    container_name: rf-m3
+    hostname: m3
+
+networks:
+  rs:
+    name: reelfail_rs

@@ -1,0 +1,113 @@
+[
+  {
+    "write_concern": "w:1",
+    "acknowledged": 8626,
+    "acknowledged_lost": 3533,
+    "errors": 300,
+    "unacknowledged_but_present": 0,
+    "new_primary": "m3:27017",
+    "election_s": 2.12,
+    "stale_primary_s": 2.04,
+    "client_write_gap_s": 6.1,
+    "rs_client_acknowledged": 667,
+    "rollback_files_created": 1,
+    "partition_s": 8.29,
+    "error_kinds": [
+      "NotWritablePrimary"
+    ],
+    "trial": 1
+  },
+  {
+    "write_concern": "w:majority",
+    "acknowledged": 428,
+    "acknowledged_lost": 0,
+    "errors": 377,
+    "unacknowledged_but_present": 0,
+    "new_primary": "m3:27017",
+    "election_s": 2.12,
+    "stale_primary_s": 0.04,
+    "client_write_gap_s": 3.04,
+    "rs_client_acknowledged": 2554,
+    "rollback_files_created": 1,
+    "partition_s": 8.34,
+    "error_kinds": [
+      "NotWritablePrimary",
+      "WriteConcernFailed"
+    ],
+    "trial": 1
+  },
+  {
+    "write_concern": "w:1",
+    "acknowledged": 7633,
+    "acknowledged_lost": 3745,
+    "errors": 318,
+    "unacknowledged_but_present": 0,
+    "new_primary": "m3:27017",
+    "election_s": 2.14,
+    "stale_primary_s": 2.08,
+    "client_write_gap_s": 6.55,
+    "rs_client_acknowledged": 949,
+    "rollback_files_created": 1,
+    "partition_s": 8.26,
+    "error_kinds": [
+      "NotWritablePrimary"
+    ],
+    "trial": 2
+  },
+  {
+    "write_concern": "w:majority",
+    "acknowledged": 386,
+    "acknowledged_lost": 0,
+    "errors": 386,
+    "unacknowledged_but_present": 0,
+    "new_primary": "m3:27017",
+    "election_s": 2.31,
+    "stale_primary_s": 0.06,
+    "client_write_gap_s": 3.04,
+    "rs_client_acknowledged": 3054,
+    "rollback_files_created": 1,
+    "partition_s": 8.24,
+    "error_kinds": [
+      "NotWritablePrimary",
+      "WriteConcernFailed"
+    ],
+    "trial": 2
+  },
+  {
+    "write_concern": "w:1",
+    "acknowledged": 8564,
+    "acknowledged_lost": 3315,
+    "errors": 249,
+    "unacknowledged_but_present": 0,
+    "new_primary": "m3:27017",
+    "election_s": 2.3,
+    "stale_primary_s": 2.04,
+    "client_write_gap_s": 3.04,
+    "rs_client_acknowledged": 2169,
+    "rollback_files_created": 1,
+    "partition_s": 8.23,
+    "error_kinds": [
+      "NotWritablePrimary"
+    ],
+    "trial": 3
+  },
+  {
+    "write_concern": "w:majority",
+    "acknowledged": 462,
+    "acknowledged_lost": 0,
+    "errors": 398,
+    "unacknowledged_but_present": 0,
+    "new_primary": "m3:27017",
+    "election_s": 2.29,
+    "stale_primary_s": 0.1,
+    "client_write_gap_s": 3.04,
+    "rs_client_acknowledged": 2692,
+    "rollback_files_created": 1,
+    "partition_s": 8.34,
+    "error_kinds": [
+      "NotWritablePrimary",
+      "WriteConcernFailed"
+    ],
+    "trial": 3
+  }
+]

@@ -1,0 +1,69 @@
+config,query,engine,median_ms,min_ms,max_ms,reps,rows,correct,check,secondary_index,indexes,full_scans
+baseline,q1_lookup,sqlite,0.012,0.011,0.021,40,1,True,1 rows match,False,sqlite_autoindex_titles_1 sqlite_autoindex_ratings_1,
+baseline,q1_lookup,postgres,0.331,0.276,0.425,40,1,True,1 rows match,False,titles_pkey ratings_pkey,
+baseline,q1_lookup,mongo_ref,0.587,0.537,0.851,40,1,True,1 rows match,False,_id_,
+baseline,q1_lookup,mongo_embed,0.547,0.507,0.735,40,1,True,1 rows match,False,,
+baseline,q2_prefix,sqlite,104.303,93.853,114.117,15,20,True,20 rows match,False,sqlite_autoindex_ratings_1,titles
+baseline,q2_prefix,postgres,48.54,43.05,68.01,30,20,True,20 rows match,False,ratings_pkey,titles
+baseline,q2_prefix,mongo_ref,248.44,245.05,393.951,6,20,True,20 rows match,False,_id_,titles
+baseline,q2_prefix,mongo_embed,435.56,430.178,555.021,5,20,True,20 rows match,False,,titles_embedded
+baseline,q3_genre_top,sqlite,198.209,196.118,206.561,8,20,True,20 rows match,False,sqlite_autoindex_title_genres_1 sqlite_autoindex_ratings_1,titles
+baseline,q3_genre_top,postgres,40.674,33.16,71.815,34,20,True,20 rows match,False,title_genres_pkey titles_pkey,ratings
+baseline,q3_genre_top,mongo_ref,2391.291,2234.205,2860.658,5,20,True,20 rows match,False,_id_,titles
+baseline,q3_genre_top,mongo_embed,473.075,462.632,501.838,5,20,True,20 rows match,False,,titles_embedded
+baseline,q3_genre_top,mongo_ref_alt,2983.045,2884.101,4006.838,5,20,True,20 rows match,False,_id_,ratings
+baseline,q4_decades,sqlite,344.729,342.784,350.221,5,14,True,14 rows match,False,sqlite_autoindex_ratings_1,titles
+baseline,q4_decades,postgres,81.165,70.097,101.351,18,14,True,14 rows match,False,,titles ratings
+baseline,q4_decades,mongo_ref,23280.518,22526.821,23501.644,5,14,True,14 rows match,False,_id_,titles
+baseline,q4_decades,mongo_embed,315.653,309.541,340.7,5,14,True,14 rows match,False,,titles_embedded
+baseline,q4_decades,mongo_ref_alt,8660.739,8428.949,9639.528,5,14,True,14 rows match,False,_id_,ratings
+baseline,q5_rank_by_year,sqlite,94.134,91.912,115.496,16,38,True,38 rows match,False,sqlite_autoindex_ratings_1,titles
+baseline,q5_rank_by_year,postgres,56.429,47.901,63.505,27,38,True,38 rows match,False,,titles ratings
+baseline,q5_rank_by_year,mongo_ref,3097.021,3074.451,3198.884,5,38,True,38 rows match,False,_id_,titles
+baseline,q5_rank_by_year,mongo_embed,460.001,453.971,507.051,5,38,True,38 rows match,False,,titles_embedded
+baseline,q6_running_total,sqlite,198.936,189.203,272.918,7,133,True,133 rows match,False,sqlite_autoindex_ratings_1,titles
+baseline,q6_running_total,postgres,62.246,60.607,65.941,24,133,True,133 rows match,False,,titles ratings
+baseline,q6_running_total,mongo_ref,25970.0,23619.402,28219.027,5,133,True,133 rows match,False,_id_,titles
+baseline,q6_running_total,mongo_embed,403.403,332.169,558.708,5,133,True,133 rows match,False,,titles_embedded
+baseline,q7_genre_pairs,sqlite,625.941,335.58,771.252,5,15,True,15 rows match,False,sqlite_autoindex_ratings_1 sqlite_autoindex_title_genres_1,titles
+baseline,q7_genre_pairs,postgres,257.356,201.256,316.242,6,15,True,15 rows match,False,title_genres_pkey,titles ratings
+baseline,q7_genre_pairs,mongo_ref,16584.758,15997.508,16997.496,5,15,True,15 rows match,False,_id_,titles
+baseline,q7_genre_pairs,mongo_embed,1247.087,1210.409,1276.297,5,15,True,15 rows match,False,,titles_embedded
+baseline,q8_runtime_buckets,sqlite,724.498,510.729,1136.551,5,5,True,5 rows match,False,sqlite_autoindex_ratings_1,titles
+baseline,q8_runtime_buckets,postgres,123.956,120.014,208.441,12,5,True,5 rows match,False,,titles ratings
+baseline,q8_runtime_buckets,mongo_ref,29407.263,29043.451,29917.577,5,5,True,5 rows match,False,_id_,titles
+baseline,q8_runtime_buckets,mongo_embed,557.116,488.77,580.007,5,5,True,5 rows match,False,,titles_embedded
+indexed,q1_lookup,sqlite,0.01,0.01,0.017,40,1,True,1 rows match,False,sqlite_autoindex_titles_1 sqlite_autoindex_ratings_1,
+indexed,q1_lookup,postgres,0.289,0.28,0.309,40,1,True,1 rows match,False,titles_pkey ratings_pkey,
+indexed,q1_lookup,mongo_ref,0.589,0.571,4.342,40,1,True,1 rows match,False,_id_,
+indexed,q1_lookup,mongo_embed,0.492,0.474,1.404,40,1,True,1 rows match,False,,
+indexed,q2_prefix,sqlite,0.242,0.222,0.322,40,20,True,20 rows match,True,titles_primary_title sqlite_autoindex_ratings_1,
+indexed,q2_prefix,postgres,0.802,0.739,0.993,40,20,True,20 rows match,True,titles_primary_title ratings_pkey,
+indexed,q2_prefix,mongo_ref,4.048,2.863,7.005,40,20,True,20 rows match,True,_id_ primary_title_1,
+indexed,q2_prefix,mongo_embed,1.602,1.446,5.177,40,20,True,20 rows match,True,primary_title_1,
+indexed,q3_genre_top,sqlite,213.094,124.814,331.442,8,20,True,20 rows match,True,title_genres_genre sqlite_autoindex_titles_1 sqlite_autoindex_ratings_1,
+indexed,q3_genre_top,postgres,53.067,35.945,73.863,29,20,True,20 rows match,True,ratings_num_votes title_genres_pkey titles_pkey,
+indexed,q3_genre_top,mongo_ref,2267.654,2170.967,2332.036,5,20,True,20 rows match,True,genres_1 _id_,
+indexed,q3_genre_top,mongo_embed,142.919,140.588,185.636,11,20,True,20 rows match,True,rating.num_votes_1,
+indexed,q3_genre_top,mongo_ref_alt,4258.321,3874.687,4491.943,5,20,True,20 rows match,True,num_votes_1 _id_,
+indexed,q4_decades,sqlite,940.345,847.418,979.889,5,14,True,14 rows match,True,ratings_num_votes sqlite_autoindex_titles_1,
+indexed,q4_decades,postgres,106.748,63.619,122.548,16,14,True,14 rows match,True,ratings_num_votes,titles
+indexed,q4_decades,mongo_ref,35237.246,30626.831,35480.639,5,14,True,14 rows match,True,start_year_1 _id_,
+indexed,q4_decades,mongo_embed,637.377,604.635,667.389,5,14,True,14 rows match,True,rating.num_votes_1,
+indexed,q4_decades,mongo_ref_alt,13746.624,13113.289,14180.201,5,14,True,14 rows match,True,num_votes_1 _id_,
+indexed,q5_rank_by_year,sqlite,691.473,480.347,1340.811,5,38,True,38 rows match,True,titles_start_year sqlite_autoindex_ratings_1,
+indexed,q5_rank_by_year,postgres,87.376,81.111,103.988,17,38,True,38 rows match,True,titles_start_year ratings_num_votes,
+indexed,q5_rank_by_year,mongo_ref,4290.035,4283.09,4323.021,5,38,True,38 rows match,True,start_year_1 _id_,
+indexed,q5_rank_by_year,mongo_embed,286.715,265.274,486.949,5,38,True,38 rows match,True,rating.num_votes_1,
+indexed,q6_running_total,sqlite,2887.149,2073.402,4053.913,5,133,True,133 rows match,True,ratings_num_votes sqlite_autoindex_titles_1,
+indexed,q6_running_total,postgres,178.051,146.734,205.804,9,133,True,133 rows match,True,ratings_num_votes,titles
+indexed,q6_running_total,mongo_ref,35002.56,34374.71,35786.965,5,133,True,133 rows match,True,start_year_1 _id_,
+indexed,q6_running_total,mongo_embed,595.397,567.487,615.423,5,133,True,133 rows match,True,rating.num_votes_1,
+indexed,q7_genre_pairs,sqlite,1074.414,1003.338,2749.131,5,15,True,15 rows match,True,ratings_num_votes sqlite_autoindex_titles_1 sqlite_autoindex_title_genres_1,
+indexed,q7_genre_pairs,postgres,283.01,251.993,355.611,5,15,True,15 rows match,True,ratings_num_votes title_genres_pkey,titles
+indexed,q7_genre_pairs,mongo_ref,17936.102,15636.273,18652.71,5,15,True,15 rows match,False,_id_,titles
+indexed,q7_genre_pairs,mongo_embed,1147.022,900.711,1193.345,5,15,True,15 rows match,True,rating.num_votes_1,
+indexed,q8_runtime_buckets,sqlite,1980.512,1705.486,2356.024,5,5,True,5 rows match,True,ratings_num_votes sqlite_autoindex_titles_1,
+indexed,q8_runtime_buckets,postgres,173.436,123.657,191.322,9,5,True,5 rows match,True,ratings_num_votes,titles
+indexed,q8_runtime_buckets,mongo_ref,21796.301,21527.349,22787.578,5,5,True,5 rows match,False,_id_,titles
+indexed,q8_runtime_buckets,mongo_embed,314.871,251.963,447.578,5,5,True,5 rows match,True,rating.num_votes_1,

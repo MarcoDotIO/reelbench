@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# Generated data: synthetic files are reproducible from the seed, and IMDb's
+# own files may not be republished.
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.claude/

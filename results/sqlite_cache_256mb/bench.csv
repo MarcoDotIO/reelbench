@@ -1,0 +1,17 @@
+config,query,engine,median_ms,min_ms,max_ms,reps,rows,correct,check,secondary_index,indexes,full_scans,load_1m
+baseline,q1_lookup,sqlite,0.006,0.006,0.023,40,1,True,1 rows match,False,sqlite_autoindex_titles_1 sqlite_autoindex_ratings_1,,3.96
+baseline,q2_prefix,sqlite,48.242,43.389,51.576,32,20,True,20 rows match,False,sqlite_autoindex_ratings_1,titles,3.96
+baseline,q3_genre_top,sqlite,172.426,169.883,282.035,8,20,True,20 rows match,False,sqlite_autoindex_title_genres_1 sqlite_autoindex_ratings_1,titles,3.88
+baseline,q4_decades,sqlite,248.342,197.472,302.727,7,14,True,14 rows match,False,sqlite_autoindex_ratings_1,titles,3.88
+baseline,q5_rank_by_year,sqlite,94.202,74.902,136.392,15,38,True,38 rows match,False,sqlite_autoindex_ratings_1,titles,4.53
+baseline,q6_running_total,sqlite,174.81,173.937,176.987,9,133,True,133 rows match,False,sqlite_autoindex_ratings_1,titles,4.53
+baseline,q7_genre_pairs,sqlite,267.75,265.717,270.03,6,15,True,15 rows match,False,sqlite_autoindex_ratings_1 sqlite_autoindex_title_genres_1,titles,4.33
+baseline,q8_runtime_buckets,sqlite,169.88,169.283,172.867,9,5,True,5 rows match,False,sqlite_autoindex_ratings_1,titles,4.33
+indexed,q1_lookup,sqlite,0.006,0.006,0.074,40,1,True,1 rows match,False,sqlite_autoindex_titles_1 sqlite_autoindex_ratings_1,,4.22
+indexed,q2_prefix,sqlite,0.134,0.13,0.177,40,20,True,20 rows match,True,titles_primary_title sqlite_autoindex_ratings_1,,4.22
+indexed,q3_genre_top,sqlite,68.576,67.687,69.113,22,20,True,20 rows match,True,title_genres_genre sqlite_autoindex_titles_1 sqlite_autoindex_ratings_1,,4.22
+indexed,q4_decades,sqlite,327.939,324.479,330.919,5,14,True,14 rows match,True,ratings_num_votes sqlite_autoindex_titles_1,,4.12
+indexed,q5_rank_by_year,sqlite,117.031,114.403,120.379,13,38,True,38 rows match,True,titles_start_year sqlite_autoindex_ratings_1,,4.12
+indexed,q6_running_total,sqlite,333.581,332.634,381.162,5,133,True,133 rows match,True,ratings_num_votes sqlite_autoindex_titles_1,,3.95
+indexed,q7_genre_pairs,sqlite,500.815,490.022,543.263,5,15,True,15 rows match,True,ratings_num_votes sqlite_autoindex_titles_1 sqlite_autoindex_title_genres_1,,3.95
+indexed,q8_runtime_buckets,sqlite,321.99,320.114,368.088,5,5,True,5 rows match,True,ratings_num_votes sqlite_autoindex_titles_1,,3.8
